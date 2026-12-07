@@ -1,0 +1,19 @@
+# Environnement Python (très lourd, à recréer avec pip)
+.venv/
+
+# Fichiers générés par Python
+__pycache__/
+*.pyc
+
+# Réglages de l'IDE
+.idea/
+
+# Résultats de compilation
+build/
+dist/
+*.apk
+*.aab
+
+# Données personnelles : ne jamais publier sur GitHub
+donnees.json
+taches.json

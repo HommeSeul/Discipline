@@ -1,0 +1,40 @@
+# Configuration du projet « Discipline ».
+# Ce fichier sert à la fois de fiche d'identité du projet et de configuration
+# pour la commande `flet build` (création d'un exécutable Windows).
+
+[project]
+name = "discipline"
+version = "1.0.0"
+description = "Application de bureau pour suivre ses habitudes, sa flamme et ses défis."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "cotlo" }]
+keywords = ["habitudes", "suivi", "flet", "productivité"]
+dependencies = [
+  "flet==1.1.2",
+]
+
+[tool.flet]
+# Identifiant de l'application (notation de domaine inversée).
+org = "com.cotlo"
+# Nom affiché dans la barre de titre et les lanceurs.
+product = "Discipline"
+# Nom du fichier .exe généré par `flet build windows`.
+artifact = "Discipline"
+company = "Discipline"
+copyright = "Copyright (C) 2026"
+build_number = 1
+
+[tool.flet.app]
+# Le code est à la racine du projet (main.py, modele.py, stockage.py).
+path = "."
+module = "main"
+# Fichiers inutiles dans l'application empaquetée.
+exclude = [
+  # On ne veut pas embarquer les données personnelles dans l'APK.
+  "donnees.json",
+  "taches.json",
+  "__pycache__",
+  ".venv",
+  ".idea",
+]
