@@ -1,106 +1,107 @@
 # 🔥 Discipline
 
-Une application **Windows et Android** en **Python + Flet** pour suivre ses
-habitudes au quotidien, garder sa **flamme** allumée et relever des
-**défis**.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Flet](https://img.shields.io/badge/Flet-1.1.2-02569B)
+![Plateformes](https://img.shields.io/badge/Windows%20%7C%20Android-4B5563)
+![Interface](https://img.shields.io/badge/interface-fran%C3%A7ais-8B5CF6)
 
-L'interface est en français, pensée pour être simple et rapide : une seule
-liste d'habitudes à cocher chaque jour.
+**Discipline** est une application de suivi d'habitudes écrite en Python avec
+[Flet](https://flet.dev). Tu coches tes habitudes du jour, ta **flamme**
+grandit, tu débloques des **badges** et tu relèves des **défis** de 7, 21 ou
+30 jours.
+
+Pas de compte, pas de cloud, pas de publicité : tout reste sur ta machine ou
+ton téléphone.
 
 ---
 
-## ✨ Ce que tu peux faire
+## ✨ Fonctionnalités
 
-### Les bases
-- **Cocher une habitude** en cliquant sur son cercle.
-- **Choisir les jours** où chaque habitude est prévue (lundi → dimanche).
-- **Flamme et gels** : une série de jours réussis allume une flamme. Un gel
-  protège la flamme quand un jour prévu est raté, et on gagne un gel tous les
-  7 jours de série (3 maximum).
-- **6 thèmes de couleur** (Violet, Océan, Forêt, Soleil, Rose, Minuit).
-- **Rappel quotidien** : une bannière dans l'appli à l'heure choisie.
+- **Suivi quotidien** : ajoute une habitude, choisis les jours de la semaine
+  où elle est prévue, coche-la en un clic.
+- **Flamme et gels** : chaque jour réussi allume une flamme. Un gel protège
+  la série quand un jour prévu est raté ; tu en gagnes un tous les 7 jours de
+  série (3 maximum).
+- **15 badges** : première coche, 7 jours de flamme, 100 coches, défi de
+  30 jours, note écrite…
+- **Défis 7 / 21 / 30 jours** : une barre de progression sur la carte de
+  l'habitude et un badge à l'arrivée.
+- **Statistiques** : graphique des 30 derniers jours, meilleur jour de la
+  semaine, journées parfaites et taux de réussite par habitude.
+- **Notes du jour** : une note par habitude et par jour, pour garder une
+  trace de ce qui t'a aidé.
+- **Confettis et son** : une petite fête quand toute la journée est cochée,
+  désactivable dans les réglages.
+- **6 thèmes** : Violet, Océan, Forêt, Soleil, Rose, Minuit.
+- **Réorganisation** des habitudes par flèches.
+- **Rappel quotidien** : une bannière s'affiche dans l'application à l'heure
+  choisie.
 - **Écran de repos** quand aucune habitude n'est prévue aujourd'hui.
 
-### Les nouveautés
-- 🏆 **Badges et trophées** : 15 badges à débloquer (première coche, 7 jours de
-  flamme, 100 coches, défi 30 jours, note écrite…). Le compteur est en bas à
-  droite de l'écran.
-- 📊 **Stats et graphiques** : clique sur « Meilleure flamme » ou
-  « Réussite 30 jours » pour voir le graphique des 30 derniers jours, ton
-  meilleur jour de la semaine et le taux de chaque habitude.
-- 📝 **Notes du jour** : une petite note par habitude et par jour (ce qui t'a
-  aidé, ce qui t'a bloqué).
-- 🎉 **Confettis et son** : une fête quand toute la journée est cochée, et un
-  dialogue « Bravo ! » quand un badge ou un défi se débloque. Désactivable
-  dans les réglages.
-- ↕️ **Réorganiser les habitudes** : le bouton en haut à droite affiche des
-  flèches pour monter ou descendre une habitude.
-- 🚩 **Défis 7 / 21 / 30 jours** : lance un défi sur une habitude, suis ta
-  progression sur la carte et gagne un badge à la fin.
-
 ---
 
-## 🚀 Installation (Windows)
+## 🚀 Installation
 
-Il faut **Python 3.10 ou plus** (le projet tourne avec Python 3.14).
+### Prérequis
 
-```powershell
-cd C:\Users\cotlo\PycharmProjects\Discipline
+- **Python 3.10 ou plus**
+- `pip`
+
+### Mise en place
+
+```bash
+git clone https://github.com/TON-PSEUDO/discipline.git
+cd discipline
+
 python -m venv .venv
+
+# Windows (PowerShell)
 .\.venv\Scripts\Activate.ps1
+# macOS / Linux
+source .venv/bin/activate
+
 pip install flet==1.1.2
 ```
 
-> Le dossier `.venv` existe déjà dans le projet : tu peux sauter la création
-> de l'environnement et aller directement à l'installation de Flet.
+### Lancer l'application
 
-## ▶️ Lancer l'application
-
-```powershell
-.\.venv\Scripts\python.exe main.py
+```bash
+python main.py
 ```
 
-La fenêtre **Discipline** s'ouvre. Tes données sont lues au démarrage et
+La fenêtre **Discipline** s'ouvre. Les habitudes sont lues au démarrage et
 sauvegardées automatiquement à chaque action.
-
-## 📱 Version Android
-
-```powershell
-.\.venv\Scripts\flet.exe build apk --yes
-```
-
-- L'APK est créé dans `build\apk\`.
-- Transfère-le sur ton téléphone et installe-le (autorise les applications
-  inconnues le temps de l'installation).
-- Sur Android, `donnees.json` est enregistré dans le dossier privé de
-  l'application (le dossier du code est en lecture seule). Il n'est donc pas
-  visible depuis un explorateur de fichiers classique.
-- La première compilation installe Flutter et le SDK Android : elle peut
-  prendre plusieurs minutes et télécharger plusieurs centaines de Mo.
-
-Pour publier sur le Play Store, il faudra un compte développeur Google
-(25 $ une fois) et un build **AAB** :
-
-```powershell
-.\.venv\Scripts\flet.exe build aab --yes
-```
 
 ---
 
-## 💾 Tes données
+## 💾 Données et confidentialité
 
-Tout est enregistré dans **`donnees.json`**, à côté du code :
+Les habitudes et les réglages sont stockés dans un unique fichier JSON local :
+
+- **Sur ordinateur** : `donnees.json`, à côté du code.
+- **Sur Android** : dans le dossier privé de l'application (le dossier du code
+  y est en lecture seule).
+
+Aucune donnée n'est envoyée sur Internet. Le fichier `donnees.json` est exclu
+de Git (`.gitignore`) et de l'application empaquetée : ce sont tes données,
+elles ne font pas partie du projet.
+
+Pour faire une sauvegarde, copie simplement `donnees.json` ailleurs. Évite de
+le modifier pendant que l'application est ouverte.
+
+<details>
+<summary>Format du fichier</summary>
 
 ```json
 {
   "habitudes": [
     {
-      "nom": "faire mes devoirs",
-      "coches": ["2026-12-03"],
+      "nom": "réviser",
+      "coches": ["2026-12-04"],
       "jours": [0, 1, 2, 3, 4],
-      "cree_le": "2026-12-03",
-      "notes": { "2026-12-03": "Bien avancé !" },
-      "defi": { "jours": 21, "debut": "2026-12-03" }
+      "cree_le": "2026-12-04",
+      "notes": { "2026-12-04": "Chapitre 3 terminé" },
+      "defi": { "jours": 21, "debut": "2026-12-04" }
     }
   ],
   "reglages": {
@@ -114,38 +115,63 @@ Tout est enregistré dans **`donnees.json`**, à côté du code :
 }
 ```
 
-Quelques règles simples :
+Les champs `notes`, `defi`, `defis_reussis` et `effets_actifs` sont
+facultatifs : les anciennes sauvegardes restent lisibles.
 
-- **Ne modifie pas** `donnees.json` pendant que l'appli est ouverte.
-- Pour faire une **sauvegarde**, copie simplement `donnees.json` ailleurs.
-- Les champs `notes`, `defi`, `defis_reussis` et `effets_actifs` sont
-  facultatifs : les anciennes sauvegardes fonctionnent quand même.
-- `taches.json` est l'ancienne sauvegarde : elle est conservée mais **plus
-  utilisée** par l'application.
+</details>
 
 ---
 
 ## 🗂️ Structure du projet
 
 ```text
-Discipline/
-├── main.py          # L'interface Flet et les interactions
-├── modele.py        # Les habitudes, la flamme, les badges, les stats
+discipline/
+├── main.py          # Interface Flet, dialogues et interactions
+├── modele.py        # Habitudes, flamme, gels, défis, badges, statistiques
 ├── stockage.py      # Lecture / écriture de donnees.json
-├── donnees.json     # Tes habitudes et tes réglages
-├── taches.json      # Ancienne sauvegarde (non utilisée)
-├── pyproject.toml   # Métadonnées et configuration Flet
-├── README.md        # Ce fichier
-├── MARKETING.md     # Plan de lancement Instagram
-└── .venv/           # L'environnement Python (Flet 1.1.2)
+├── pyproject.toml   # Métadonnées et configuration de build Flet
+├── README.md
+└── .gitignore
 ```
 
-Le code est découpé en trois morceaux :
+Le code est séparé en trois couches :
 
-- **`modele.py`** ne dépend ni de Flet ni du JSON : il calcule les séries,
-  les gels, les défis et les badges.
-- **`stockage.py`** traduit entre les objets Python et le fichier JSON.
-- **`main.py`** construit l'écran et branche les boutons.
+| Fichier | Rôle |
+| --- | --- |
+| `modele.py` | Logique pure : séries, gels, défis, badges, stats. Ne dépend ni de Flet ni du JSON. |
+| `stockage.py` | Traduction entre les objets Python et le fichier JSON. |
+| `main.py` | Construction de l'écran et branchement des événements. |
+
+---
+
+## 🛠️ Stack technique
+
+- **Python 3.14** au quotidien (compatible 3.10+)
+- **Flet 1.1.2** (API 1.x : `ft.run`, `page.show_dialog`, `ft.Colors`…)
+- Interface 100 % française, thème clair/sombre suivi depuis le système
+- Aucune dépendance en dehors de Flet
+
+---
+
+## 📱 Compiler l'APK Android
+
+Le build Android passe par Flutter et le SDK Android, que Flet installe au
+premier lancement (plusieurs centaines de Mo).
+
+```bash
+flet build apk --yes
+```
+
+L'APK apparaît dans `build/apk/`. Pour l'installer sur un téléphone, autorise
+temporairement les applications inconnues.
+
+Compilation d'un exécutable Windows (optionnel) :
+
+```bash
+flet build windows
+```
+
+Résultat dans `build/windows/`.
 
 ---
 
@@ -153,32 +179,33 @@ Le code est découpé en trois morceaux :
 
 - **Ajouter une habitude** : bouton `+` en haut de l'écran.
 - **Changer de thème** : roue dentée ⚙️ → Thème.
-- **Durées des défis** : `DEFIS_POSSIBLES` dans `modele.py`.
-- **Liste des badges** : `BADGES` dans `modele.py` (les icônes et couleurs
-  sont dans `main.py`).
-- **Effets** : Réglages → « Confettis et son ».
+- **Durées des défis** : constante `DEFIS_POSSIBLES` dans `modele.py`.
+- **Liste des badges** : constante `BADGES` dans `modele.py` (icônes et
+  couleurs dans `main.py`).
+- **Effets visuels et sonores** : Réglages → « Confettis et son ».
 
 ---
 
-## 📦 Créer un exécutable Windows (optionnel)
+## ⚠️ Notes techniques
 
-```powershell
-flet build windows
-```
-
-Le résultat apparaît dans le dossier `build/windows`. Cette étape n'est pas
-nécessaire pour utiliser l'application au quotidien.
-
----
-
-## ⚠️ Bon à savoir
-
-- Le son des confettis utilise `winsound` : il fonctionne sous **Windows**
-  uniquement. Sur les autres systèmes, l'appli reste utilisable sans son.
-- Le projet utilise **Flet 1.x** (API `ft.run`, `page.show_dialog`,
-  `ft.Colors`…), pas l'ancienne API Flet 0.x.
-- L'application suit le thème clair/sombre de Windows.
+- Le son des confettis utilise `winsound` : il n'est disponible que sous
+  **Windows**. Ailleurs, l'application fonctionne sans son.
+- Le rappel est une **bannière dans l'application**, pas une notification
+  système.
+- Sur Android, l'écran occupe toute la fenêtre ; sur ordinateur, la fenêtre
+  garde un format vertical fixe.
 
 ---
 
-Projet personnel — amuse-toi bien et garde ta flamme allumée 🔥
+## 🤝 Contribuer
+
+Ce projet est développé à titre personnel. Les retours et suggestions via les
+**Issues** sont bienvenus ; les pull requests ne sont pas garanties d'être
+acceptées.
+
+---
+
+## 📄 Licence
+
+© 2026 — Tous droits réservés. Aucune licence open source n'est accordée :
+le code est publié à titre de vitrine.
