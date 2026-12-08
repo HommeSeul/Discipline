@@ -4,6 +4,7 @@
 ![Flet](https://img.shields.io/badge/Flet-1.1.2-02569B)
 ![Plateformes](https://img.shields.io/badge/Windows%20%7C%20Android-4B5563)
 ![Interface](https://img.shields.io/badge/interface-fran%C3%A7ais-8B5CF6)
+[![Télécharger l'APK](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-APK-22C55E?logo=android&logoColor=white)](https://github.com/HommeSeul/Discipline/releases)
 
 **Discipline** est une application de suivi d'habitudes écrite en Python avec
 [Flet](https://flet.dev). Tu coches tes habitudes du jour, ta **flamme**
@@ -12,6 +13,18 @@ grandit, tu débloques des **badges** et tu relèves des **défis** de 7, 21 ou
 
 Pas de compte, pas de cloud, pas de publicité : tout reste sur ta machine ou
 ton téléphone.
+
+---
+
+## 📥 Télécharger l'APK
+
+La version Android est disponible dans les
+**[releases GitHub](https://github.com/HommeSeul/Discipline/releases)** : prends
+le fichier `Discipline.apk` de la dernière version, transfère-le sur ton
+téléphone et installe-le (autorise temporairement les applications inconnues).
+
+Tu peux aussi le compiler toi-même, voir la section
+[Compiler l'APK Android](#-compiler-lapk-android).
 
 ---
 
@@ -50,7 +63,7 @@ ton téléphone.
 ### Mise en place
 
 ```bash
-git clone https://github.com/TON-PSEUDO/discipline.git
+git clone https://github.com/HommeSeul/Discipline.git
 cd discipline
 
 python -m venv .venv
@@ -154,6 +167,10 @@ Le code est séparé en trois couches :
 ---
 
 ## 📱 Compiler l'APK Android
+
+> Tu veux juste installer l'app ? L'APK est déjà disponible dans les
+> [releases](https://github.com/HommeSeul/Discipline/releases). Cette section
+> sert uniquement à le reconstruire depuis le code.
 
 Le build Android passe par Flutter et le SDK Android, que Flet installe au
 premier lancement (plusieurs centaines de Mo).
